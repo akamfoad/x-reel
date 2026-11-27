@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X Reel</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="mark" aria-hidden="true"></span>
+        <h1>X Reel</h1>
+      </header>
+
+      <label class="row" for="toggle">
+        <span class="label">
+          Reel mode
+          <span class="sub">One post per screen</span>
+        </span>
+        <input id="toggle" type="checkbox" role="switch" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <p class="note" id="note">Active on Home and Lists.</p>
+
+      <p class="keys">
+        <kbd>&#8593;</kbd><kbd>&#8595;</kbd> or <kbd>j</kbd><kbd>k</kbd> to move,
+        <kbd>Alt</kbd>+<kbd>R</kbd> to toggle
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

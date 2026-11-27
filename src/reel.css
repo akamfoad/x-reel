@@ -1,0 +1,170 @@
+/*
+ * X Reel
+ * Reel layout for the x.com Home and Lists feeds.
+ * Every rule is scoped to html[data-x-reel="on"], so the toggle is instant
+ * and the page returns to its normal layout when the attribute is removed.
+ */
+
+html[data-x-reel="on"] {
+  --x-reel-strip: 53px;
+  --x-reel-bg: #000;
+  --x-reel-ink: #e7e9ea;
+  --x-reel-line: rgba(128, 128, 128, 0.25);
+
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--x-reel-strip);
+  overscroll-behavior-y: contain;
+}
+
+html[data-x-reel="on"][data-x-reel-theme="light"] {
+  --x-reel-bg: #fff;
+  --x-reel-ink: #0f1419;
+}
+
+/* App shell ---------------------------------------------------------- */
+
+/* The right column holds trends and suggestions. Hide it. */
+html[data-x-reel="on"] [data-testid="sidebarColumn"] {
+  display: none !important;
+}
+
+html[data-x-reel="on"] main[role="main"] {
+  overflow: visible !important;
+}
+
+/* Left navigation: a drawer that appears when the pointer touches the
+   left edge. The zone below catches the pointer because the drawer is
+   translated out of view. */
+html[data-x-reel="on"] #x-reel-nav-zone {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 16px;
+  z-index: 90;
+}
+
+html[data-x-reel="on"] header[role="banner"] {
+  position: fixed !important;
+  inset: 0 auto 0 0;
+  width: 275px;
+  z-index: 80;
+  overflow-y: auto;
+  background: var(--x-reel-bg);
+  transform: translateX(-100%);
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-x-reel="on"]
+  body:has(#x-reel-nav-zone:hover, header[role="banner"]:hover, header[role="banner"]:focus-within)
+  header[role="banner"] {
+  transform: none;
+}
+
+/* Timeline ----------------------------------------------------------- */
+
+/* x.com positions virtualized cells with inline transforms. The reel needs
+   normal flow, so the cells become static and size to their content. */
+html[data-x-reel="on"] section[role="region"] > div {
+  position: static !important;
+  height: auto !important;
+}
+
+html[data-x-reel="on"] [data-testid="cellInnerDiv"] {
+  position: static !important;
+  transform: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+
+/* Keep posts. Hide every module that holds no post. */
+html[data-x-reel="on"] [data-testid="cellInnerDiv"]:not(:has(article)) {
+  display: none !important;
+}
+
+/* Card --------------------------------------------------------------- */
+
+html[data-x-reel="on"] article[data-testid="tweet"],
+html[data-x-reel="on"] article[role="article"] {
+  box-sizing: border-box;
+  height: calc(100dvh - var(--x-reel-strip)) !important;
+  max-height: calc(100dvh - var(--x-reel-strip)) !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-bottom: 1px solid var(--x-reel-line);
+  padding-bottom: 8px;
+}
+
+/* Keep the keyboard focus ring inside the card. */
+html[data-x-reel="on"] article[data-testid="tweet"]:focus,
+html[data-x-reel="on"] article[role="article"]:focus {
+  outline: none;
+}
+
+html[data-x-reel="on"] article[data-testid="tweet"]:focus-visible,
+html[data-x-reel="on"] article[role="article"]:focus-visible {
+  outline: 2px solid #1d9bf0;
+  outline-offset: -2px;
+}
+
+/* HUD ---------------------------------------------------------------- */
+
+html[data-x-reel="on"] #x-reel-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--x-reel-ink);
+  opacity: 0.45;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-x-reel="on"] #x-reel-hud:empty {
+  display: none;
+}
+
+html[data-x-reel="on"] #x-reel-help {
+  position: fixed;
+  right: 16px;
+  bottom: 40px;
+  z-index: 75;
+  display: none;
+  min-width: 200px;
+  padding: 12px 14px;
+  border: 1px solid var(--x-reel-line);
+  border-radius: 12px;
+  background: var(--x-reel-bg);
+  color: var(--x-reel-ink);
+  font: 400 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+html[data-x-reel="on"] #x-reel-help[data-open="1"] {
+  display: block;
+}
+
+html[data-x-reel="on"] #x-reel-help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+html[data-x-reel="on"] #x-reel-help dt {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html[data-x-reel="on"] #x-reel-help dd {
+  margin: 0;
+  opacity: 0.75;
+}
+
+/* Native scrolling stays. Nothing above changes the scroll model. */
